@@ -1,0 +1,115 @@
+---
+title: Annual recap
+description: Your year in a few stories, ready on 1 January, and the settings behind them.
+icon: Sparkles
+---
+
+On 1 January, Epilykos turns the year just ended into a few short stories, like the yearly recaps on a phone: what your
+system produced and what you used, your busiest days and months, your best solar day, the CO₂ it avoided, your
+battery's year, your EV charging and how far your system has come since it was installed. It ends with an overview you
+can share as a picture.
+
+A year's recap is ready once the year is over. There is no recap of the year still running.
+
+## Watching it
+
+- **The banner**: through January, the dashboard shows **Your 2025 in energy is ready**. Press **See your 2025**.
+- **The header**: a **2025 recap** link sits next to Settings whenever a finished year has a recap.
+- **A link**: `/recap/2025` opens the dashboard with the recap on top.
+- **Settings → Annual recap → Your recaps** lists every finished year.
+
+Tap the right of the screen (or press →) for the next story and the left for the one before. Hold to pause, or use the
+pause button. Swipe down, press Escape or ✕ to close. Each story moves on by itself after a few seconds; if your device
+is set to reduce motion, the stories wait for a tap instead.
+
+On the last story, **Share** sends the overview picture to your phone's share sheet. Where the browser can't share
+files, the picture is downloaded instead.
+
+## The stories
+
+Each story shows only when there is something to show. A site with no battery has no battery story, for example.
+
+| Story | What it shows | Where it comes from |
+|---|---|---|
+| Production and consumption | What your system produced, what you used, and the difference | The daily solar and consumption roles on [Metrics](/settings/metrics) |
+| Your energy use | Use month by month, the busiest and quietest month | Daily consumption |
+| Highs and lows | The day you used the most, and the least | Daily consumption: only whole days count |
+| Your solar year | Solar month by month round a clock, the best and lowest month, the top three months' share | Daily solar |
+| Your peak solar day | The best day, and how the year compares (below) | Daily solar, PVGIS |
+| Power in perspective | What that one day was enough for: km in an electric car, days of a typical home, phone charges | The figures in the settings |
+| Your impact | CO₂ the solar avoided, your footprint, how much of it solar covered, and trees | The grid CO₂ setting |
+| Your battery's year | Cycles, the month with the most, and the average charge level by month | Battery discharge and charge level roles, and the usable capacity |
+| Charged and ready | EV charging sessions, the energy delivered, km of driving | The EV charger metrics in the settings |
+| How far you've come | Solar since installation and the milestones it passed (10 MWh, 25 MWh…), with the next one's expected month | All your history, plus production before Epilykos |
+
+If no daily counter is mapped for solar or consumption, the energy is worked out from the power instead. Partial days
+(the day Epilykos started, a day it was off) are left out of the highs and lows, and a month with fewer than four in five
+days recorded is left out of the busiest, quietest, best and lowest month.
+
+### How the year compares
+
+VRM ranks a system against thousands of others in its region. A self-hosted Epilykos has no such fleet, so instead the
+year is set against what **PVGIS** expects for the same panels in the same place. PVGIS is the European Commission's
+free solar model. The story shows the percentage of the expected yield, your kWh per kWp, and each month's expected and
+actual solar. Only the days that were recorded are expected: a year that started in March is compared from March.
+
+PVGIS needs your location and your panels from [Forecast and weather](/settings/forecast-and-weather). Epilykos asks it
+once and keeps the answer until the panels or the place change. If PVGIS can't be reached, or you switch it off, the
+year is compared with the year before instead, when both have most of their days recorded. Otherwise the story shows your
+best day against every other day of the year.
+
+## Settings
+
+**Settings → Annual recap** has one **Save** for everything.
+
+### Who sees it
+
+- **Visitors can see the recap**: off by default, so only you see it when signed in. When it's on, anyone who can see the
+  dashboard can watch it, without your production before Epilykos. The battery and EV charging stories are shown to
+  visitors only if they can see every reading (**Appearance → Visible to visitors**).
+- **Tell me when it is ready**: raises the event **Annual recap ready** once, from 10:00 on 1 January. Like every event,
+  it does nothing until you add an [event rule](/settings/notifications) for it.
+
+### Lifetime
+
+- **Installed on**: the date your system was installed. Left empty, it's the install date from Forecast and weather,
+  which is the day Epilykos was first started unless you changed it.
+- **Solar produced before Epilykos**: kWh your system made before Epilykos was recording. It's added to the lifetime total,
+  and milestones inside it get an estimated month.
+- **Or: the inverter's lifetime solar counter**: if your inverter reports its own total, pick it here and the lifetime
+  total comes from it instead.
+
+### Battery
+
+- **Battery usable capacity**: cycles are the energy discharged divided by this. Left empty, the battery capacity from
+  [Prices and savings](/settings/prices-and-savings) is used. With neither, the story shows the charge level by month
+  without cycles.
+
+### EV charging
+
+- **EV charger power**, and **its unit** (W or kW): counts the sessions. A session is the time the power stays above
+  **Charging above** (1000 W by default); a pause of under 30 minutes stays one session.
+- **EV charger energy counter**: optional, the energy delivered if your charger reports it, as a counter that **starts
+  again each day** or one that **counts up for ever**. Without it, the energy is worked out from the power.
+
+### How the year compares
+
+- **Compare the year with PVGIS**: on by default.
+- **Panels (kWp)**: left empty, the total of your arrays in Forecast and weather.
+
+### Figures
+
+| Setting | Default | Used for |
+|---|---|---|
+| Grid CO₂ (g per kWh) | 450 | CO₂ avoided and your footprint. About 250 in the EU, 400–500 in Nigeria, 900 in South Africa. |
+| CO₂ a tree takes up in a year (kg) | 20 | Trees |
+| Electric car use (kWh per km) | 0.18 | km of driving |
+| A typical home's day (kWh) | 8 | Days of a typical home |
+| A phone charge (Wh) | 15 | Phone charges |
+| Christmas-tree lights (W) | 25 | Years of a Christmas tree lit up |
+
+### Your recaps
+
+Every finished year with history, with **Watch** and **Work it out again**. A finished year's recap is worked out once and
+kept. It's worked out again by itself when its history changes (an [InfluxDB](/settings/influxdb) import, a restore) or
+when you change these settings or the role mapping.
